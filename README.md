@@ -58,6 +58,98 @@
 
 ---
 
+### Phase 1 Completion Notes ✅
+
+**Setup Adjustments Made**:
+- Models stored in `~/Sites/mochi-models/` for easier access
+- Model folder path in settings must point to parent folder (`~/Sites/mochi-models/`), not the model itself
+- Use `git lfs` to clone models from Hugging Face: `git clone https://huggingface.co/apple/coreml-stable-diffusion-2-1-base`
+- Copy `split_einsum/compiled/*` files to your model directory
+- Actual model includes: TextEncoder.mlmodelc, Unet.mlmodelc, UnetChunk1.mlmodelc, UnetChunk2.mlmodelc, VAEDecoder.mlmodelc, VAEEncoder.mlmodelc, vocab.json, merges.txt
+
+**Control Mechanisms Mastered**:
+
+**STRENGTH** (0.0 - 1.0) - Image-to-Image only
+- `0.0` = barely changes original
+- `0.5` = balanced transformation  
+- `1.0` = maximum change, nearly ignores original
+- **Sweet spot**: 0.3-0.6 for polishing photos, 0.7-0.9 for dramatic changes
+
+**STEPS** (practical: 15-50)
+- Number of denoising iterations
+- `15-20` = fast, rough quality
+- `25-35` = good quality/speed balance (recommended)
+- `40+` = marginal improvement, much slower
+- Diminishing returns after ~30 steps
+
+**GUIDANCE SCALE** (practical: 5-12)  
+- How strictly AI follows your prompt (CFG Scale)
+- `5-7` = creative, loose interpretation
+- `7-9` = balanced (recommended starting point: 7.5)
+- `10-12` = strict adherence to prompt
+- `13+` = artifacts, oversaturation, weird colors
+
+**SEED**
+- Random number that initializes generation
+- Same seed + settings + prompt = identical image
+- "random" = different result each time
+- Use to reproduce good results or iterate with prompt tweaks
+
+**Mochi Diffusion App Strengths**:
+- **Efficient on Mac** - Uses Neural Engine, ~150MB memory footprint
+- **Simple interface** - No bloat, reliable native Swift app
+- **Low barrier** - No terminal commands after initial setup
+- **Fast iterations** - Perfect for learning prompt engineering
+
+**SD 2.1 Model Performance** (December 2022 model):
+
+*What it generates well*:
+- **Landscapes** - Mountains, sunsets, nature scenes
+- **Architecture** - Buildings, cityscapes, interiors  
+- **Objects** - Single items, product shots, still life
+- **Animals** - Non-human subjects excel
+- **Abstract/artistic styles** - Paintings, concept art, textures
+- **Environments** - Fantasy worlds, sci-fi scenes
+- **Abstract compositions with people** - Stylized, non-realistic human forms
+
+*Known limitations*:
+- **Hands and faces** - Distorted, wrong finger counts, weird proportions
+- **People generally** - Struggles with complex anatomy
+- **Text generation** - Produces gibberish
+- **Photorealistic portraits** - Not this model's strength
+- Quality similar to Midjourney v3-v4 era (artistic, limited on humans)
+
+**Recommended Test Prompts**:
+```
+mountain landscape at golden hour
+futuristic city skyline at night
+abandoned industrial building, rust and decay
+fantasy castle on a cliff
+single red apple on wooden table
+abstract watercolor painting, blue and purple
+vintage camera on desk, shallow depth of field
+```
+
+**Avoid Until Phase 2** (need SDXL or better):
+- Full-body human portraits
+- Multiple people interacting  
+- Hands in focus
+- Realistic human faces
+- Text generation
+
+**Key Learnings**:
+- No recurring costs - only electricity and storage (~8GB per model)
+- Unlimited generation without subscription anxiety
+- Model limitations are training-related, not artificial restrictions
+- Prompt engineering skills transfer to better models later
+- Focus on model strengths while learning fundamentals
+- Aspect ratios: stick to multiples of 64 (512x512, 512x768, 768x512)
+- On 8GB M2: 512x512 or 512x768 for best speed/quality balance
+
+**Status**: ✅ Completed - Ready for Phase 2 (ComfyUI)
+
+---
+
 ## Phase 2: ComfyUI - Visual Workflow Programming
 
 **Goal**: Understand the full generation pipeline. Build custom workflows without code.
